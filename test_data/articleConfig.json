@@ -1,0 +1,14 @@
+{
+  "article1": {
+    "title": "TEST ARTICLE",
+    "description": "Setting a Test article",
+    "body": "Creating a test article",
+    "tagList": ["article", "Test"]
+  }, 
+  "article2": {
+    "title": "TEST ARTICLE 2",
+    "description": "This is the description of a test article",
+    "body": "This is the body of a test article",
+    "tagList": ["newArticle", "API-test"]
+  }
+}

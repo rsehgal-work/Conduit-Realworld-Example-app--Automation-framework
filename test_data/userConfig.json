@@ -1,0 +1,15 @@
+{
+    "user1": {
+        "username": "user-1-", 
+        "email": "user-1-",
+        "domain": "gmail.com", 
+        "password": "user1"
+    },
+    "user2": {
+        "username": "user-2-", 
+        "email": "user-2-",
+        "domain": "gmail.com", 
+        "password": "user2"
+    }
+    
+}
