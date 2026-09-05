@@ -1,0 +1,12 @@
+name: Conduit Automation Framework CI
+on:
+  push:
+    branches: develop
+  pull_request:
+    branches: main
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout automation framework
+        uses: actions/checkout@v4
