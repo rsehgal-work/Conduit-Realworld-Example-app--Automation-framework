@@ -10,6 +10,11 @@ jobs:
     steps:
       - name: Checkout automation framework
         uses: actions/checkout@v4
+      - name: Checkout Conduit application
+        uses: actions/checkout@v4
+        with:
+          repository: rsehgal-work/Conduit-Application-Under-Test
+          path: conduit-app
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
