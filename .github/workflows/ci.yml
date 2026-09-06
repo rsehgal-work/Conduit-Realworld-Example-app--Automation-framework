@@ -64,6 +64,9 @@ jobs:
             DEV_DB_HOSTNAME: ${{ secrets.DEV_DB_HOSTNAME }}
             DEV_DB_DIALECT: ${{ secrets.DEV_DB_DIALECT }}
             DEV_DB_PORT: ${{ secrets.DEV_DB_PORT }}
+            DEV_DB_LOGGING: ${{ secrets.DEV_DB_LOGGING }}
+            JWT_KEY: ${{ secrets.JWT_KEY }}
+            
         run: npm run dev > ../../backend.log 2>&1 &
 
       - name: Start Frontend
