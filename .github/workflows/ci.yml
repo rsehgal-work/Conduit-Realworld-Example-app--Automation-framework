@@ -39,12 +39,15 @@ jobs:
         run: npm ci
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
+
       - name: Install application dependencies
-        working-directory: conduit-app/backend
+        working-directory: conduit-app
         run: npm ci
-      - name: Install frontend depedencies
-        working-directory: conduit-app/frontend
-        run: npm ci
+
+      # - name: Install frontend depedencies
+      #   working-directory: conduit-app/frontend
+      #   run: npm ci
+
       - name: Run database migrations
         working-directory: conduit-app/backend
         env:
