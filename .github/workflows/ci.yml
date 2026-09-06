@@ -117,7 +117,14 @@ jobs:
           apiURL: ${{secrets.APIURL}}
           uiURL: ${{secrets.UIURL}}
         run: npm test
-        
+
       - name: Show backend logs
         if: always()
         run: cat backend.log
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
