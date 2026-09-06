@@ -44,10 +44,6 @@ jobs:
         working-directory: conduit-app
         run: npm ci
 
-      # - name: Install frontend depedencies
-      #   working-directory: conduit-app/frontend
-      #   run: npm ci
-
       - name: Run database migrations
         working-directory: conduit-app/backend
         env:
@@ -58,6 +54,7 @@ jobs:
           DEV_DB_DIALECT: ${{ secrets.DEV_DB_DIALECT }}
           DEV_DB_PORT: ${{ secrets.DEV_DB_PORT }}
         run: npm run sqlz -- db:migrate
+
       - name: Start Backend
         working-directory: conduit-app/backend
         env:
@@ -79,3 +76,29 @@ jobs:
             DEV_DB_DIALECT: ${{ secrets.DEV_DB_DIALECT }}
             DEV_DB_PORT: ${{ secrets.DEV_DB_PORT }}
         run: npm run dev &
+
+      - name: Check backend health
+        run: |
+          for i in {1..10}; do
+            if curl --fail http://localhost:3001; then
+              echo "Backend is healthy"
+              exit 0
+            fi
+            echo "Waiting for backend to be healthy..."
+            sleep 5
+          done
+          echo "Backend did not become healthy in time"
+          exit 1 
+
+      - name: Check frontend health
+        run: |
+          for i in {1..10}; do
+            if curl --fail http://localhost:3000; then
+              echo "Frontend is healthy"
+              exit 0
+            fi
+            echo "Waiting for frontend to be healthy..."
+            sleep 5
+          done
+          echo "Frontend did not become healthy in time"
+          exit 1
