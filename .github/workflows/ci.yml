@@ -114,3 +114,6 @@ jobs:
           apiURL: ${{secrets.APIURL}}
           uiURL: ${{secrets.UIURL}}
         run: npx playwright test readUserDetails.spec.ts
+      - name: Show backend logs
+        if: always()
+        run: cat backend.log
