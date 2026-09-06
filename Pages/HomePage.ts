@@ -24,7 +24,7 @@ export const HomePage = async (page:Page)=>{
        await userDropdown.click()
     }
     const checkDisplayOfArticlePreviewSection = async ()=>{
-        return await articlePreviewSection.isVisible()
+        return await articlePreviewSection.first().isVisible()
     }
     const validateUserLogin = async ()=>{
         return await userDropdown.innerHTML()
