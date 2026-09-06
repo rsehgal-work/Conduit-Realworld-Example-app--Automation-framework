@@ -20,6 +20,7 @@ test.beforeAll(async ({request})=>{
     userCreated = "user1";
     dataGenerated = await JSON.parse(generateUser(userCreated));
     let res = await registerNewUser(request, JSON.stringify(dataGenerated));
+    console.log("In beforeAll function of readUserDetails.spec.ts file");
     await validateAPIRes(res)
     token = await getUserToken(request, JSON.stringify(dataGenerated));
 
