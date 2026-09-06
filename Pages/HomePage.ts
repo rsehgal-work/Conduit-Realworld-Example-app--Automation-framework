@@ -9,6 +9,7 @@ export const HomePage = async (page:Page)=>{
     const logoutLink = page.locator('.dropdown-item:has(.ion-log-out)')
     const settingsLink = page.locator('.dropdown-item:has(.ion-gear-a)')
     const globalFeedBtn = page.getByRole("button", {name: "Global Feed"})
+    const articlePreviewSection = page.locator(".article-preview")
     const yourFeedBtn = page.getByRole("button", {name: "Your Feed"})
     const followedAuthor = async (username)=>{
         return await page.locator(`.author[href= '#/profile/${username}']`)
@@ -21,6 +22,9 @@ export const HomePage = async (page:Page)=>{
 
     const clickOnUserDropdown = async ()=>{
        await userDropdown.click()
+    }
+    const checkDisplayOfArticlePreviewSection = async ()=>{
+        return await articlePreviewSection.isVisible()
     }
     const validateUserLogin = async ()=>{
         return await userDropdown.innerHTML()
@@ -64,6 +68,7 @@ export const HomePage = async (page:Page)=>{
         validateFollowedUserArticlePresent, 
         validateUserFeedArticleTitle, 
         clickFollowedUserInYourFeed, 
-        gotoSettings
+        gotoSettings, 
+        checkDisplayOfArticlePreviewSection
     }
 }

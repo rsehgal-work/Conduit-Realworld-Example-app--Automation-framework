@@ -112,6 +112,7 @@ test("Following and Unfollowing Users and validating the actions", async({page, 
 
             // Validate the changes in user feed because of the following of user
             await HomePageObj.goToYourFeed()
+            await HomePageObj.checkDisplayOfArticlePreviewSection()
             let userFeedArticleCount = await HomePageObj.validateFollowedUserArticlePresent(articleData.article.title)
             expect(userFeedArticleCount).toBeGreaterThan(0);
             expect(await HomePageObj.validateUserFeedArticleTitle(articleData.article.title)).toBe(articleData.article.title);
