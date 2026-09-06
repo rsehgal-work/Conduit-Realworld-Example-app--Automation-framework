@@ -102,3 +102,6 @@ jobs:
           done
           echo "Frontend did not become healthy in time"
           exit 1
+
+      - name: Run Playwright Tests
+        run: npm test
