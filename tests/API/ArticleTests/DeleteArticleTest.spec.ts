@@ -34,7 +34,7 @@ test.beforeAll(async ({ request }) => {
     articleDetails = await articleRes.json()
     expect(articleDetails?.article?.slug).toBeDefined()
 })
-test("Deleting an article and validating the deletion process", async({request, page})=>{
+test("Deleting an article and validating the deletion process", async({request, page}, testInfo)=>{
     await test.step("Deleting it via API", async ()=>{
         let res = await deleteArticle(request, token, articleDetails.article.slug)
         await validateAPIRes(res)
@@ -57,6 +57,11 @@ test("Deleting an article and validating the deletion process", async({request, 
                 let profilePageObj = await userProfilePage(page, articleDetails.article.title);
                 await profilePageObj.clickArticlesSection()
                 expect(await profilePageObj.validateArticleCountByTitle()).toBe(0);
+                let screenshot = await page.screenshot();
+                await testInfo.attach('articleDeletionValidation', {
+                    body: screenshot,
+                    contentType: 'image/png',
+                });
     })
 })
 

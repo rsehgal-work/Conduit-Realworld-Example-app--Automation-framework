@@ -64,7 +64,7 @@ test.beforeAll(async ({request}) => {
 
 })
 
-test("Delete Comment and validate", async({page, request}) =>{
+test("Delete Comment and validate", async({page, request}, testInfo) =>{
     await test.step("Delete comment via API", async ()=>{
         let res = await deleteComment(request, token, articleDetails.article.slug, commentDetails.comment.id)
         await validateAPIResponse(res)
@@ -94,6 +94,11 @@ test("Delete Comment and validate", async({page, request}) =>{
                 articlePageObj.validateArticleTitle()
                 let commentCount = await articlePageObj.returnCommentCount(commentData.comment.body);
                 expect(commentCount).toEqual(0)
+                let screenshot = await page.screenshot();
+                await testInfo.attach('commentDeletionValidation', {
+                    body: screenshot,
+                    contentType: 'image/png',
+                });
         
     })
 })

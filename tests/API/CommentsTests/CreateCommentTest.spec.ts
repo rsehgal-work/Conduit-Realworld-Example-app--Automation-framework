@@ -62,7 +62,7 @@ test.beforeAll(async ({request}) => {
         
     })
 
-test("Create new comment and validate it", async({page, request})=>{
+test("Create new comment and validate it", async({page, request}, testInfo)=>{
     await test.step("Create new comment in article via API", async ()=>{
         commentData = JSON.parse(await generateComments())
         let res = await createComment(request, token, articleDetails?.article.slug, JSON.stringify(commentData))
@@ -97,7 +97,11 @@ test("Create new comment and validate it", async({page, request})=>{
         articlePageObj.validateArticleTitle()
         let actualCommentBody = await articlePageObj.validateCommentBody(commentData.comment.body);
         expect(actualCommentBody).toEqual(commentData.comment.body)
-
+        let screenshot = await page.screenshot();
+        await testInfo.attach('CommentValidation', {
+            body: screenshot,
+            contentType: 'image/png',
+        });
     })
 })
 

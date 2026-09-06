@@ -42,7 +42,7 @@ test.beforeAll(async ({ request }) => {
 
 })
 
-test("Update Article and validate the update", async ({request, page})=>{
+test("Update Article and validate the update", async ({request, page}, testInfo)=>{
     await test.step("Updating article via api", async ()=>{
         updatedArticleData = JSON.parse(articleData);
         updatedArticleData.article.description = "Updated "+ updatedArticleData.article.description;
@@ -81,7 +81,11 @@ test("Update Article and validate the update", async ({request, page})=>{
         expect(await articlePageObj.validateArticleTitle()).toEqual(updatedArticleData.article.title)
         expect(await articlePageObj.validateArticleBody()).toEqual(updatedArticleData.article.body)
         expect((await articlePageObj.validateArticleTags()).sort()).toEqual(updatedArticleData.article.tagList.sort())
-
+        let screenshot = await page.screenshot();
+        await testInfo.attach('articleUpdationValidation', {
+            body: screenshot,
+            contentType: 'image/png',
+        });
     })
 })
 

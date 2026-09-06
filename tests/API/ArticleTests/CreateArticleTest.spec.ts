@@ -28,13 +28,11 @@ test.beforeAll(async ({request}) => {
         dataGenerated = await JSON.parse(generateUser(userCreated));
 
         let res = await registerNewUser(request, JSON.stringify(dataGenerated));
-
-
         //logging in this user and obtaining auth token
         token = await getUserToken(request, JSON.stringify(dataGenerated));
     })
 
-test('Create and validate article via API', async ({request, page}) => {
+test('Create and validate article via API', async ({request, page}, testInfo) => {
 
     await test.step('Creating New article with specified user', async ()=>{
         let articleName = 'article1'
@@ -80,6 +78,11 @@ test('Create and validate article via API', async ({request, page}) => {
         articleTagsExpected.sort()
         articleTags.sort()
         expect(articleTagsExpected).toEqual(articleTags)
+        let screenshot = await page.screenshot();
+        await testInfo.attach('articleValidation', {
+            body: screenshot,
+            contentType: 'image/png',
+        });
 
     })
 })

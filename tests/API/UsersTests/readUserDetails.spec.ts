@@ -25,7 +25,7 @@ test.beforeAll(async ({request})=>{
     token = await getUserToken(request, JSON.stringify(dataGenerated));
 
 })
-test("Read and update User details", async({request, page})=>{
+test("Read and update User details", async({request, page}, testInfo)=>{
     await test.step("Get user details via API", async ()=>{
         let res = await getUserDetails(request, token)
         await validateAPIRes(res);
@@ -50,7 +50,11 @@ test("Read and update User details", async({request, page})=>{
         await settingsPageObj.clickUserNameTxtBox(); 
         expect(await settingsPageObj.validateUsername()).toBe(dataGenerated.user.username);
         expect(await settingsPageObj.validateUserEmail()).toBe(dataGenerated.user.email);
-        
+        let screenshot = await page.screenshot();
+            await testInfo.attach('Read User Details Validation', {
+                body: screenshot,
+                contentType: 'image/png',
+            });
     })
 
 })

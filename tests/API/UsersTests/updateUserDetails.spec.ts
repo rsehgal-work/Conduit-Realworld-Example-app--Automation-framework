@@ -28,7 +28,7 @@ test.beforeAll(async ({request})=>{
 
 })
 
-test("Update User details and validate its details", async({request, page})=>{
+test("Update User details and validate its details", async({request, page}, testInfo)=>{
     await test.step("Update user details via API", async ()=>{
         updatedUserDetails = {
             user:{
@@ -70,7 +70,11 @@ test("Update User details and validate its details", async({request, page})=>{
         expect(await settingsPageObj.validateUserEmail()).toBe(dataGenerated.user.email);
         expect(await settingsPageObj.validateUserBio()).toBe(updatedUserDetails.user.bio);
         expect(await settingsPageObj.validateUrlTxtBox()).toBe(updatedUserDetails.user.image)
-        
+        let screenshot = await page.screenshot();
+        await testInfo.attach('Update User Details Validation', {
+            body: screenshot,
+            contentType: 'image/png',
+        });
     })
 
 })

@@ -10,7 +10,7 @@ import { HomePage } from "../../../Pages/HomePage";
 
 let dataGenerated:User;
 
-test("User Registration", async ({request, page})=>{
+test("User Registration", async ({request, page}, testInfo)=>{
     
 
     await test.step("Register New User", async ()=>{
@@ -47,6 +47,11 @@ test("User Registration", async ({request, page})=>{
         await loginPageObj.loginUsingUsernameAndPswd(dataGenerated.user.email, dataGenerated.user.password);
         const homepageObj = await HomePage(page);
         await homepageObj.validateUserLogin()
+        let screenshot = await page.screenshot();
+        await testInfo.attach('User Registration and login Validation', {
+            body: screenshot,
+            contentType: 'image/png',
+        });
 
     })
 

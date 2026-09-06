@@ -61,7 +61,7 @@ test.beforeAll("Creating Necessary data to fav article", async ({request})=>{
     
 })
 
-test("Following and Unfollowing Users and validating the actions", async({page, request})=>{
+test("Following and Unfollowing Users and validating the actions", async({page, request}, testInfo)=>{
     await test.step("Following User B by User A via API", async ()=>{
         //User B followed user A
         let res = await followUser(request, JSON.parse(userDetailsA).user.username, userBToken)
@@ -118,6 +118,11 @@ test("Following and Unfollowing Users and validating the actions", async({page, 
             expect(await HomePageObj.validateUserFeedArticleTitle(articleData.article.title)).toBe(articleData.article.title);
             await HomePageObj.clickOnUserDropdown()
             await HomePageObj.clickLogoutBtn()
+            let screenshot = await page.screenshot();
+            await testInfo.attach('Follow User Validation', {
+                body: screenshot,
+                contentType: 'image/png',
+            });
         })
     })
 
@@ -165,7 +170,11 @@ test("Following and Unfollowing Users and validating the actions", async({page, 
             await HomePageObj.goToYourFeed()
 
             expect(await HomePageObj.validateFollowedUserArticlePresent(articleData.article.title)).toBe(0);
-
+            let screenshot = await page.screenshot();
+            await testInfo.attach('Unfollow User Validation', {
+                body: screenshot,
+                contentType: 'image/png',
+            });
     })
 })
 

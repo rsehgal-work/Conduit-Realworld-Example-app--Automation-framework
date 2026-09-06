@@ -61,7 +61,7 @@ test.beforeAll("Creating Necessary data to fav article", async ({request})=>{
     
 })
 
-test("Fav Article of another user and validate it", async ({request, page})=>{
+test("Fav Article of another user and validate it", async ({request, page}, testInfo)=>{
     await test.step("Fav Article via API", async()=>{
         let favRes = await favArticle(request, articleDetails.article.slug, userBToken);
         await validateAPIRes(favRes);
@@ -100,6 +100,11 @@ test("Fav Article of another user and validate it", async ({request, page})=>{
             expect(await profilePageObj.validateArticleFavouritedByUser(articleDetails.article.slug)).not.toContain("active");
             await HomePageOnj.clickOnUserDropdown()
             await HomePageOnj.clickLogoutBtn()
+            let screenshot = await page.screenshot();
+            await testInfo.attach('Fav Article Validation From User A perspective', {
+                body: screenshot,
+                contentType: 'image/png',
+            });
         })
 
 
@@ -119,6 +124,11 @@ test("Fav Article of another user and validate it", async ({request, page})=>{
             expect(await profilePageObj.validateArticleFavouritedByUser(articleDetails.article.slug)).toContain("active");
             await HomePageOnj.clickOnUserDropdown()
             await HomePageOnj.clickLogoutBtn()
+            let screenshot = await page.screenshot();
+            await testInfo.attach('Fav Article Validation From User B perspective', {
+                body: screenshot,
+                contentType: 'image/png',
+            });
         })
     })
 
@@ -159,6 +169,11 @@ test("Fav Article of another user and validate it", async ({request, page})=>{
             expect(await profilePageObj.validateArticleFavouritedByUser(articleDetails.article.slug)).not.toContain("active");
             await HomePageOnj.clickOnUserDropdown()
             await HomePageOnj.clickLogoutBtn()
+            let screenshot = await page.screenshot();
+            await testInfo.attach('UnFav Article Validation from User A perspective', {
+                body: screenshot,
+                contentType: 'image/png',
+            });
         })
 
 
@@ -177,7 +192,11 @@ test("Fav Article of another user and validate it", async ({request, page})=>{
 
             await HomePageOnj.clickOnUserDropdown()
             await HomePageOnj.clickLogoutBtn()
-
+            let screenshot = await page.screenshot();
+            await testInfo.attach('UnFav Article Validation From User B perspective', {
+                body: screenshot,
+                contentType: 'image/png',
+            });
         })
     })
 })
