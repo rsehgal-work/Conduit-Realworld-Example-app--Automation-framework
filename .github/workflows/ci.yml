@@ -64,7 +64,7 @@ jobs:
             DEV_DB_HOSTNAME: ${{ secrets.DEV_DB_HOSTNAME }}
             DEV_DB_DIALECT: ${{ secrets.DEV_DB_DIALECT }}
             DEV_DB_PORT: ${{ secrets.DEV_DB_PORT }}
-        run: npm run dev &
+        run: npm run dev > ../../backend.log 2>&1 &
 
       - name: Start Frontend
         working-directory: conduit-app/frontend
@@ -113,4 +113,4 @@ jobs:
           DEV_DB_PORT: ${{ secrets.DEV_DB_PORT }}
           apiURL: ${{secrets.APIURL}}
           uiURL: ${{secrets.UIURL}}
-        run: npx playwright test testDbConnection.spec.ts
+        run: npx playwright test readUserDetails.spec.ts
