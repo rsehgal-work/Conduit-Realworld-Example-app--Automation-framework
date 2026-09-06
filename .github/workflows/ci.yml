@@ -61,7 +61,7 @@ jobs:
             DEV_DB_HOSTNAME: ${{ secrets.DEV_DB_HOSTNAME }}
             DEV_DB_DIALECT: ${{ secrets.DEV_DB_DIALECT }}
             DEV_DB_PORT: ${{ secrets.DEV_DB_PORT }}
-        run: npm run start &
+        run: npm run dev &
 
       - name: Start Frontend
         working-directory: conduit-app/frontend
@@ -72,4 +72,4 @@ jobs:
             DEV_DB_HOSTNAME: ${{ secrets.DEV_DB_HOSTNAME }}
             DEV_DB_DIALECT: ${{ secrets.DEV_DB_DIALECT }}
             DEV_DB_PORT: ${{ secrets.DEV_DB_PORT }}
-        run: npm run start &
+        run: npm run dev &
