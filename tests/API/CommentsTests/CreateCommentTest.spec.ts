@@ -62,7 +62,7 @@ test.beforeAll(async ({request}) => {
         
     })
 
-test("Create new comment and validate it", async({page, request}, testInfo)=>{
+test("Create new comment and validate it @smoke", async({page, request}, testInfo)=>{
     await test.step("Create new comment in article via API", async ()=>{
         commentData = JSON.parse(await generateComments())
         let res = await createComment(request, token, articleDetails?.article.slug, JSON.stringify(commentData))

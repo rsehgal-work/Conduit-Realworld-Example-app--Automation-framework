@@ -1,5 +1,5 @@
 import { Page, expect } from "@playwright/test";
-import 'dotenv/config'
+import '../config/env';
 
 export const userProfilePage = async (page: Page, articleTitle: string) => {
     //locators

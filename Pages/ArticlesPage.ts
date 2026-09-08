@@ -1,6 +1,5 @@
 import { Page, expect } from "@playwright/test";
-import 'dotenv/config'
-
+import '../config/env';
 export const ArticlesPage = async (page: Page, articleTitle : string)=>{
     // locators
         const articleTitleElem = page.getByRole('heading', {name: articleTitle})

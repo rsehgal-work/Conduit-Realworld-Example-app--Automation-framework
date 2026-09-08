@@ -116,6 +116,7 @@ jobs:
           DEV_DB_PORT: ${{ secrets.DEV_DB_PORT }}
           apiURL: ${{secrets.APIURL}}
           uiURL: ${{secrets.UIURL}}
+          ENV: dev
         run: npm test
 
       - name: Show backend logs

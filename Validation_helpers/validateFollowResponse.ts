@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import 'dotenv/config'
+import '../config/env';
 
 export default async function validateFollowResponse(expectedUserDetails:string, actualUserDetails:string, expectedFollowState:boolean, originalFollowCount:number) {
     expectedUserDetails = await JSON.parse(expectedUserDetails)

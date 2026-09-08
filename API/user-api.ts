@@ -1,7 +1,7 @@
 import { APIRequestContext } from "@playwright/test";
 import { hitPostRequest, hitDeleteRequest, hitGetRequest, hitPutRequest } from '../Utils/request-helper'
 import { type User } from '../types/users.types'
-import 'dotenv/config';
+import '../config/env';
 
 export default async function registerNewUser(request: APIRequestContext, user: string) {
     let dataGenerated = await JSON.parse(user);

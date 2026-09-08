@@ -1,6 +1,5 @@
 import { Pool, type QueryResultRow } from 'pg';
-import 'dotenv/config';
-
+import '../config/env';
 let pool: Pool | null = null;
 async function createPool() {
 

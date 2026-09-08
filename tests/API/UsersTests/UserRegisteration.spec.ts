@@ -10,7 +10,7 @@ import { HomePage } from "../../../Pages/HomePage";
 
 let dataGenerated:User;
 
-test("User Registration", async ({request, page}, testInfo)=>{
+test("User Registration @smoke", async ({request, page}, testInfo)=>{
     
 
     await test.step("Register New User", async ()=>{

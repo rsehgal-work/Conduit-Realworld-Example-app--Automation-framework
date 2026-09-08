@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../config/env';
 
 export const config = {
     baseUrl: "http://localhost:3000",

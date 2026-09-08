@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import 'dotenv/config'
+import '../config/env';
 
 export default async function validateCommentsviaDb(expectedComment:string, actualComment:string) {
     expectedComment = await JSON.parse(expectedComment)

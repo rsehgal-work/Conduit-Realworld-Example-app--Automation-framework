@@ -1,6 +1,6 @@
 import { APIRequestContext } from '@playwright/test';
 import {hitGetRequest, hitPostRequest, hitPutRequest, hitDeleteRequest} from '../Utils/request-helper'
-import 'dotenv/config';
+import '../config/env';
 
 
 export default async function createArticle(request:APIRequestContext , articleData: string, token:string) {

@@ -1,7 +1,7 @@
 import { APIRequestContext } from "@playwright/test";
 import { hitPostRequest, hitDeleteRequest } from '../Utils/request-helper'
 import { type User } from '../types/users.types'
-import 'dotenv/config';
+import '../config/env';
 
 export async function loginUser(request: APIRequestContext, user: string) {
     let userJSON: User = JSON.parse(user);

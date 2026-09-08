@@ -1,6 +1,6 @@
 import { APIRequestContext } from '@playwright/test';
 import {hitGetRequest, hitPostRequest, hitPutRequest, hitDeleteRequest} from '../Utils/request-helper'
-import 'dotenv/config';
+import '../config/env';
 
 export default async function createComment(request:APIRequestContext, userToken:string, articleSlug: string, commentData: string) {
     let headers = {

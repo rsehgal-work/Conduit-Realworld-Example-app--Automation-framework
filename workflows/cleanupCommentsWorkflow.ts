@@ -1,5 +1,5 @@
 import { APIRequestContext } from '@playwright/test'
-import 'dotenv/config'
+import '../config/env';
 import cleanupArticlesWorkflow from './cleanupArticlesWorkflow';
 import { deleteComment } from '../API/comment-api';
 

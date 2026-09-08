@@ -1,5 +1,5 @@
 import { APIRequestContext } from '@playwright/test';
-import 'dotenv/config'
+import '../config/env';
 import { deleteArticle } from '../API/article-api';
 import { deleteUserFromDb } from '../db/userFunctions-db';
 

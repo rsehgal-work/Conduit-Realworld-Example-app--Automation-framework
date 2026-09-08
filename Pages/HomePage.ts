@@ -1,6 +1,5 @@
 import { Page } from "@playwright/test";
-import 'dotenv/config';
-
+import '../config/env';
 export const HomePage = async (page:Page)=>{
     //locators
 

@@ -1,6 +1,6 @@
 import { APIRequestContext } from "@playwright/test";
 import { hitPostRequest, hitDeleteRequest } from '../Utils/request-helper'
-import 'dotenv/config';
+import '../config/env';
 
 export default async function favArticle(request:APIRequestContext, articleSlug:string, token:string) {
     let url = process.env.apiURL + "/articles/" + articleSlug + "/favorite"

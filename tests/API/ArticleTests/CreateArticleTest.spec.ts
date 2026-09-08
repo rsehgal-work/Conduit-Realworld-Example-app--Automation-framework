@@ -32,7 +32,7 @@ test.beforeAll(async ({request}) => {
         token = await getUserToken(request, JSON.stringify(dataGenerated));
     })
 
-test('Create and validate article via API', async ({request, page}, testInfo) => {
+test('Create and validate article via API @smoke', async ({request, page}, testInfo) => {
 
     await test.step('Creating New article with specified user', async ()=>{
         let articleName = 'article1'

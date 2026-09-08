@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import 'dotenv/config'
+import '../config/env';
 import validateArticle from "./validateArticles";
 
 export default async function validateFavArticleRes(expectedArticle:string, actualArticle:string, user:string, expectedFavState:boolean, originalFavCount:number) {
